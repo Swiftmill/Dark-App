@@ -1,0 +1,23 @@
+{
+  "name": "@dark/preload",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/preload.cjs",
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "dev": "tsup src/preload.ts --out-dir dist --format cjs --watch --minify false",
+    "build": "tsup src/preload.ts --out-dir dist --format cjs --minify",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "rimraf": "5.0.5",
+    "tslib": "2.6.2",
+    "tsup": "7.3.0",
+    "typescript": "5.4.5"
+  }
+}
