@@ -1,0 +1,24 @@
+{
+  "name": "@dark/main",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/main.cjs",
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "dev": "tsup src/main.ts --out-dir dist --format cjs --watch --dts false --minify false",
+    "build": "tsup src/main.ts --out-dir dist --format cjs --dts false --minify",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "electron-log": "5.1.4",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "rimraf": "5.0.5",
+    "tslib": "2.6.2",
+    "tsup": "7.3.0",
+    "typescript": "5.4.5"
+  }
+}

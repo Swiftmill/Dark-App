@@ -1,0 +1,6 @@
+[
+  { "t": 0.0, "action": "hero.enter" },
+  { "t": 1.2, "action": "title.glitch" },
+  { "t": 2.4, "action": "glyphs.start" },
+  { "t": 4.0, "action": "buttons.reveal" }
+]

@@ -1,0 +1,6 @@
+{
+  "glyphRateMs": 80,
+  "glyphRevealRateMs": 15,
+  "glyphReglyphDelayMs": 500,
+  "timelineDebug": false
+}

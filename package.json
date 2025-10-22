@@ -1,0 +1,64 @@
+{
+  "name": "the-dark-triad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE DARK TRIAD desktop experience built with Electron, React, and TypeScript.",
+  "main": "packages/main/dist/main.cjs",
+  "workspaces": [
+    "packages/main",
+    "packages/preload",
+    "packages/renderer"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:main\" \"npm:dev:preload\" \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:main": "npm run dev --workspace packages/main",
+    "dev:preload": "npm run dev --workspace packages/preload",
+    "dev:renderer": "npm run dev --workspace packages/renderer",
+    "dev:electron": "wait-on tcp:5173 && electronmon --trace-warnings --inspect=9229 packages/main/dist/main.cjs",
+    "build": "npm run build --workspace packages/main && npm run build --workspace packages/preload && npm run build --workspace packages/renderer",
+    "build:win": "npm run build && electron-builder --win",
+    "start": "electron ./packages/main/dist/main.cjs",
+    "lint": "npm run lint --workspace packages/renderer",
+    "typecheck": "npm run typecheck --workspace packages/renderer && npm run typecheck --workspace packages/main && npm run typecheck --workspace packages/preload",
+    "test": "npm run test --workspace packages/renderer"
+  },
+  "dependencies": {
+    "electron": "31.3.0",
+    "electron-updater": "6.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "concurrently": "8.2.2",
+    "electron-builder": "24.13.3",
+    "electronmon": "2.0.2",
+    "typescript": "5.4.5",
+    "wait-on": "7.2.0"
+  },
+  "build": {
+    "appId": "com.thedarktriad.app",
+    "productName": "THE DARK TRIAD",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "packages/**/dist/**",
+      "resources/**"
+    ],
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "legalTrademarks": "The Dark Triad"
+    },
+    "publish": null
+  }
+}

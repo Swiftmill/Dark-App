@@ -1,0 +1,27 @@
+[
+  {
+    "id": "intro",
+    "title": "AUBE DE L'ENTITÉ",
+    "body": "Traversez le seuil et laissez les glyphes réordonner votre mémoire."
+  },
+  {
+    "id": "library",
+    "title": "ARCHIVES OCCULTES",
+    "body": "Un répertoire d'écrits obscurs entretenu par la Triade pour les esprits avides."
+  },
+  {
+    "id": "board",
+    "title": "CHAMBRE DES STRATÈGES",
+    "body": "Tableau vivant des flux, où chaque décision pulse avec la vidéo de tête."
+  },
+  {
+    "id": "tributes",
+    "title": "TRIBUTS",
+    "body": "Fragments transmis par ceux qui se sont déjà synchronisés avec la Triade."
+  },
+  {
+    "id": "contact",
+    "title": "CONTACT",
+    "body": "Révélez votre nature. Un contact scellé dans l'obscurité."
+  }
+]
